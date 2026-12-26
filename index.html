@@ -1,0 +1,359 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f1ff">
+
+  <title>OMR Intelligence</title>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <div class="brand">
+        <div class="brand-icon">O</div>
+
+        <div>
+          <h2>OMR Intelligence</h2>
+          <p>Smart Evaluation System</p>
+        </div>
+      </div>
+
+      <nav class="navigation">
+
+        <button class="nav-btn active" data-page="dashboard">
+          Dashboard
+        </button>
+
+        <button class="nav-btn" data-page="create">
+          Create Exam
+        </button>
+
+        <button class="nav-btn" data-page="scanner">
+          OMR Evaluation
+        </button>
+
+        <button class="nav-btn" data-page="results">
+          Student Results
+        </button>
+
+        <button class="nav-btn" data-page="history">
+          Exam History
+        </button>
+
+      </nav>
+
+      <div class="sidebar-footer">
+        <p>OMR Intelligence</p>
+        <span>Version 1.0</span>
+      </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <!-- HEADER -->
+      <header class="topbar">
+
+        <div>
+          <h1 id="page-title">Dashboard</h1>
+          <p>Manage examinations and evaluate student responses.</p>
+        </div>
+
+        <div class="topbar-right">
+          <span class="system-status">System Active</span>
+        </div>
+
+      </header>
+
+      <!-- DASHBOARD -->
+      <section id="dashboard" class="page">
+
+        <div class="welcome-section">
+
+          <div>
+            <h2>Welcome to OMR Intelligence</h2>
+            <p>Your smart examination evaluation workspace.</p>
+          </div>
+
+          <button class="primary-btn" data-page="create">
+            + Create New Exam
+          </button>
+
+        </div>
+
+        <div class="stats-grid">
+
+          <div class="stat-card">
+            <p>Total Examinations</p>
+            <h2 id="total-exams">0</h2>
+          </div>
+
+          <div class="stat-card">
+            <p>Total Questions</p>
+            <h2 id="total-questions">0</h2>
+          </div>
+
+          <div class="stat-card">
+            <p>Student Attempts</p>
+            <h2 id="total-attempts">0</h2>
+          </div>
+
+          <div class="stat-card">
+            <p>Average Score</p>
+            <h2 id="average-score">0</h2>
+          </div>
+
+        </div>
+
+        <div class="content-card">
+
+          <div class="section-heading">
+            <div>
+              <h2>Recent Examinations</h2>
+              <p>Your recently created examinations.</p>
+            </div>
+          </div>
+
+          <div id="recent-exams">
+            <p class="empty-state">No examinations created yet.</p>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- CREATE EXAM -->
+      <section id="create" class="page hidden">
+
+        <div class="content-card">
+
+          <div class="section-heading">
+            <div>
+              <h2>Create Examination</h2>
+              <p>Enter examination details and answer key.</p>
+            </div>
+          </div>
+
+          <form id="exam-form">
+
+            <div class="form-grid">
+
+              <div class="form-group">
+                <label for="exam-name">Examination Name</label>
+                <input
+                  type="text"
+                  id="exam-name"
+                  placeholder="e.g. Unit Test 1"
+                  required
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="class-name">Class</label>
+                <input
+                  type="text"
+                  id="class-name"
+                  placeholder="e.g. Class 7"
+                  required
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="subject">Subject</label>
+                <input
+                  type="text"
+                  id="subject"
+                  placeholder="e.g. Mathematics"
+                  required
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="question-count">Total Questions</label>
+                <input
+                  type="number"
+                  id="question-count"
+                  min="1"
+                  max="200"
+                  value="10"
+                  required
+                >
+              </div>
+
+              <input type="hidden" id="option-count" value="4">
+
+              <div class="form-group">
+                <label for="correct-marks">Marks for Correct Answer</label>
+                <input
+                  type="number"
+                  id="correct-marks"
+                  step="0.25"
+                  value="4"
+                  required
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="wrong-marks">Marks for Wrong Answer</label>
+                <input
+                  type="number"
+                  id="wrong-marks"
+                  step="0.25"
+                  value="-1"
+                  required
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="blank-marks">Marks for Unattempted</label>
+                <input
+                  type="number"
+                  id="blank-marks"
+                  step="0.25"
+                  value="0"
+                  required
+                >
+              </div>
+
+            </div>
+
+            <div class="answer-key-section">
+
+              <h3>Answer Key</h3>
+              <p>Select the correct option for every question.</p>
+
+              <div id="answer-key">
+                <p class="empty-state">
+                  Enter the total questions to generate the answer key.
+                </p>
+              </div>
+
+            </div>
+
+            <div class="form-actions">
+
+              <button type="submit" class="primary-btn">
+                Save Examination
+              </button>
+
+              <button type="reset" class="secondary-btn">
+                Reset Form
+              </button>
+
+            </div>
+
+          </form>
+
+        </div>
+
+        <div class="content-card">
+
+          <div class="section-heading">
+            <div>
+              <h2>All Examinations</h2>
+              <p>View, edit or delete your examinations.</p>
+            </div>
+          </div>
+
+          <div id="all-exams">
+            <p class="empty-state">No examinations available.</p>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- OMR EVALUATION -->
+      <section id="scanner" class="page hidden">
+
+        <div class="content-card">
+
+          <div class="section-heading">
+            <div>
+              <h2>OMR Evaluation</h2>
+              <p>Manually enter student responses for automatic checking.</p>
+            </div>
+          </div>
+
+          <div id="scanner-workspace">
+            <p class="empty-state">
+              Select an examination to begin evaluation.
+            </p>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- STUDENT RESULTS -->
+      <section id="results" class="page hidden">
+
+        <div class="content-card">
+
+          <div class="section-heading">
+            <div>
+              <h2>Student Results</h2>
+              <p>View and download evaluated answer sheets.</p>
+            </div>
+          </div>
+
+          <div id="student-results">
+            <p class="empty-state">
+              No student results available yet.
+            </p>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- EXAM HISTORY -->
+      <section id="history" class="page hidden">
+
+        <div class="content-card">
+
+          <div class="section-heading">
+            <div>
+              <h2>Examination History</h2>
+              <p>Previously created examinations and their records.</p>
+            </div>
+          </div>
+
+          <div id="history-content">
+            <p class="empty-state">
+              No examination history available.
+            </p>
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast"></div>
+
+  <!-- MODAL -->
+  <div id="modal-container"></div>
+
+  <!-- PDF LIBRARY -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+
+  <!-- JAVASCRIPT -->
+  <script src="app.js"></script>
+
+</body>
+</html>
